@@ -112,6 +112,13 @@ class GameManager:
 
 
     def battle_begin(self, enemies, music):
+        if len(enemies) == 1:
+            print("You are challenged by a " + enemies[0])
+        else:
+            print("You are challenged by ", end="")
+            for enemy in enemies:
+                print(enemy, end = " ")
+            print()
         enemy_objects = []
         for enemy in enemies:
             if enemy == "Utah Fan":

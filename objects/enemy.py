@@ -1,6 +1,6 @@
 import random
 
-from entity import Entity
+from objects.entity import Entity
 
 class Enemy(Entity):
     def __init__(self, health, attack, defense, speed, attack_list, items, experience, name="Bob"):
