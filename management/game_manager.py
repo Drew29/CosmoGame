@@ -6,6 +6,7 @@ from objects.enemies.utah_fan import UtahFan
 from objects.enemies.utah_mascot import UtahMascot
 from objects.enemies.comso import Cosmo
 from objects.player import Player
+from objects.enemies.prof import Prof
 
 def slow_print(text, delay=.005, new_line=True):
     for i in range(len(text)):
@@ -119,6 +120,8 @@ class GameManager:
             for enemy in enemies:
                 print(enemy, end = " ")
             print()
+
+        time.sleep(3)
         enemy_objects = []
         for enemy in enemies:
             if enemy == "Utah Fan":
@@ -127,6 +130,8 @@ class GameManager:
                 enemy_objects.append(UtahMascot())
             if enemy == "Cosmo":
                 enemy_objects.append(Cosmo())
+            if enemy == "Dr. Crandall":
+                enemy_objects.append(Prof())
 
         music.start_music(loops=-1)
         battle = Battle(self.player, enemy_objects, music)
@@ -137,7 +142,7 @@ class GameManager:
         self.player.obtained_badges[badge_name] = [current_cost, count + 1]
 
 
-    def battle_end(self, music, experience_points):
+    def battle_end(self, music, experience_points, room):
         #add experience points
         if experience_points > 0:
             print(f"You won! You got {experience_points} exp!")
@@ -145,5 +150,6 @@ class GameManager:
             if self.player.current_experience >= 100:
                 self.player.level_up()
             music.end_music()
+            room.remove_enemies()
         else:
             print("You loser you died")

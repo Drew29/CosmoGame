@@ -42,12 +42,26 @@ class Battle:
             for enemy in self.enemies:
                 power = enemy.damage()[0]
                 attack_name = enemy.damage()[1]
-                damage = self.player.hurt(power)
 
-                self.console_text.append(f"{enemy.name} uses {attack_name}! You lose {damage} hp!")
-                console_manager(self)
+                num_attacks = enemy.attack_list[attack_name][1]
+
+                self.console_text.append("")
+
+                while num_attacks > 0:
+                    damage = self.player.hurt(power)
+                    self.music_manager.sound_effect()
+
+                    self.console_text.append(f"{enemy.name} uses {attack_name}! You lose {damage} hp!")
+                    #self.console_text.append(f"{self.player.name} loses {damage} hp!")
+                    console_manager(self)
+
+                    num_attacks -= 1
+                    time.sleep(.4)
+
+
+                #console_manager(self)
                 #print(f"{enemy.name} uses {attack_name}! You lose {damage} hp!")
-                self.music_manager.sound_effect()
+                #self.music_manager.sound_effect()
                 time.sleep(1)
 
             # time.sleep(1)

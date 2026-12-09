@@ -15,7 +15,8 @@ class Enemy(Entity):
         if random.random() <= crit_chance:
             crit = crit_power
 
-        attack_name = next(iter(self.attack_list))
+        #print(self.attack_list[random.randint(0, 2)][0])
+        attack_name = random.choice(list(self.attack_list.keys()))
 
         return [round(self.attack * self.attack_list[attack_name][0] * crit), attack_name]
 

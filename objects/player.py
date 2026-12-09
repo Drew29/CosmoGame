@@ -14,7 +14,7 @@ class Player(Entity):
         self.attack_list = {"Strike": [2, 1], "Combo": [1, 2]}
         self.special_list = {"Heal": 2, "Charge": 1}
 
-        self.items = ["Cougar Tail"]
+        self.items = []
         self.current_experience = 0
 
         self.obtained_badges = {}
